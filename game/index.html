@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHAINWORD — every word catches the last letter</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- Start screen: title, the twist, and how to play — the judge reads it here. -->
+  <section id="screen-start">
+    <h1><span class="chain">CHAIN</span>WORD</h1>
+    <p class="tagline">Every word catches the last letter of the one before it.</p>
+    <div class="twist">
+      <b>The twist:</b> words are links in one long chain. Your next word must
+      <b>start with the last letter</b> of the word before it — and you can only
+      spell it with the 7 tiles on your rack. Long words score big, rare letters
+      score bigger, and every 5th link earns a ★ wild tile that plays as any letter.
+      <span class="example">APPLE → <b>E</b>LEPHANT → <b>T</b>IGER → <b>R</b>ABBIT → …</span>
+    </div>
+    <div class="howto">
+      <h2>How to play</h2>
+      <ol>
+        <li>The chain opens with a seed word. Your word must start with its last letter.</li>
+        <li>Type letters on your keyboard, or click the rack tiles, then press <b>Enter</b> to play the word.</li>
+        <li>A word must be 3+ letters, in the dictionary, and spelled from your rack — each tile once.</li>
+        <li>Every word you play scores its length squared, plus rare-letter and chain bonuses, and adds <b>+4 seconds</b>.</li>
+        <li>Round lasts 90 seconds. When the clock hits zero, the chain stops. How long can you keep it alive?</li>
+        <li>No word fits your tiles? Hit <b>↻ New tiles</b> — fresh tiles for 5 seconds. The game never deals a rack with no move.</li>
+      </ol>
+      <p class="controls">Controls: type letters · Enter plays the word · Backspace undoes a letter · Esc clears · click a tile to use it.</p>
+    </div>
+    <button class="big" id="btn-start">▶ Start the chain</button>
+    <p class="seed-note">Today's seed word is <b id="start-seed">APPLE</b> — your first word must start with <b id="start-needed">E</b>.</p>
+  </section>
+
+  <!-- Play screen -->
+  <section id="screen-play" class="hidden">
+    <div class="hud">
+      <span class="stat">Score <b id="hud-score">0</b></span>
+      <span class="stat">Chain <b id="hud-chain">1</b></span>
+      <span class="stat">Best <b id="hud-best">1</b></span>
+      <span class="stat time">⏱ <b id="hud-time">90s</b></span>
+    </div>
+    <div id="timebar-wrap"><div id="time-bar"></div></div>
+    <div class="chain-box">
+      <div class="label">The chain — your word must catch its last letter</div>
+      <div id="chain-list"></div>
+      <p class="needed">Next word starts with <b id="needed-letter">E</b></p>
+    </div>
+    <div class="rack-box">
+      <div class="label">Your rack — click a tile or type</div>
+      <div id="rack"></div>
+    </div>
+    <div class="typed-row">
+      <div id="typed" class="empty">…</div>
+      <button class="action" id="btn-undo">⌫ Undo</button>
+      <button class="action" id="btn-clear">Clear</button>
+      <button class="action" id="btn-redraw">↻ New tiles (−5s)</button>
+      <button class="action primary" id="btn-submit">Play word ⏎</button>
+    </div>
+    <p class="feedback hint" id="feedback"></p>
+    <div class="played">
+      <h3>Words you played</h3>
+      <ul id="played-list"></ul>
+    </div>
+    <p><button class="linklike" id="btn-how">How to play</button></p>
+    <div class="howto" id="howto">
+      <h2>How to play</h2>
+      <ol>
+        <li>Your word must start with the last letter of the chain's last word.</li>
+        <li>It must be 3+ letters, in the dictionary, and spelled from your rack.</li>
+        <li>Score = length², plus rare letters (J, Q, X, Z pay most), plus a chain bonus. Each word adds +4 seconds.</li>
+        <li>Every 5th chain link earns a ★ wild tile, good for any letter.</li>
+        <li>No word fits your tiles? <b>↻ New tiles</b> deals a fresh rack for 5 seconds.</li>
+      </ol>
+      <p class="controls">Type letters · Enter plays · Backspace undoes · Esc clears · click a tile to use it.</p>
+    </div>
+  </section>
+
+  <!-- End screen -->
+  <section id="screen-end" class="hidden">
+    <h2>⏱ Time up — the chain stops here.</h2>
+    <p class="final">Final score: <b id="end-score">0</b></p>
+    <div class="stats">
+      <span>Words played <b id="end-words">0</b></span>
+      <span>Best chain <b id="end-best">1</b></span>
+      <span>Longest word <b id="end-longest">—</b></span>
+    </div>
+    <div class="chain-box">
+      <div class="label">Your chain</div>
+      <div id="end-chain"></div>
+    </div>
+    <button class="big" id="btn-again">↻ Play again</button>
+  </section>
+
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
